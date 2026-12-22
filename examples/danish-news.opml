@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head><title>Danish news, tech and smarthome feeds</title></head>
+<body>
+  <outline text="Google News DK (opdagelse)" title="Google News DK (opdagelse)">
+    <outline type="rss" text="GN Hovedoverskrifter" title="GN Hovedoverskrifter" xmlUrl="https://news.google.com/rss?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Verden" title="GN Verden" xmlUrl="https://news.google.com/rss/headlines/section/topic/WORLD?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Danmark" title="GN Danmark" xmlUrl="https://news.google.com/rss/headlines/section/topic/NATION?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Erhverv" title="GN Erhverv" xmlUrl="https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Teknologi" title="GN Teknologi" xmlUrl="https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Videnskab" title="GN Videnskab" xmlUrl="https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Sundhed" title="GN Sundhed" xmlUrl="https://news.google.com/rss/headlines/section/topic/HEALTH?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Sport" title="GN Sport" xmlUrl="https://news.google.com/rss/headlines/section/topic/SPORTS?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN Underholdning" title="GN Underholdning" xmlUrl="https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN soeg: Homey" title="GN soeg: Homey" xmlUrl="https://news.google.com/rss/search?q=Homey&amp;hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN soeg: Matter smarthome" title="GN soeg: Matter smarthome" xmlUrl="https://news.google.com/rss/search?q=Matter+smarthome&amp;hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+    <outline type="rss" text="GN soeg: open source AI" title="GN soeg: open source AI" xmlUrl="https://news.google.com/rss/search?q=open+source+AI+model&amp;hl=da&amp;gl=DK&amp;ceid=DK:da"/>
+  </outline>
+  <outline text="Danske nyheder" title="Danske nyheder">
+    <outline type="rss" text="DR Alle nyheder" title="DR Alle nyheder" xmlUrl="https://www.dr.dk/nyheder/service/feeds/allenyheder"/>
+    <outline type="rss" text="DR Indland" title="DR Indland" xmlUrl="https://www.dr.dk/nyheder/service/feeds/indland"/>
+    <outline type="rss" text="DR Politik" title="DR Politik" xmlUrl="https://www.dr.dk/nyheder/service/feeds/politik"/>
+    <outline type="rss" text="DR Penge" title="DR Penge" xmlUrl="https://www.dr.dk/nyheder/service/feeds/penge"/>
+    <outline type="rss" text="DR Sporten" title="DR Sporten" xmlUrl="https://www.dr.dk/nyheder/service/feeds/sporten"/>
+    <outline type="rss" text="Ing.dk" title="Ing.dk" xmlUrl="https://ing.dk/rss/nyheder"/>
+    <outline type="rss" text="Version2" title="Version2" xmlUrl="https://www.version2.dk/rss"/>
+    <outline type="rss" text="Recordere.dk" title="Recordere.dk" xmlUrl="https://www.recordere.dk/feed/"/>
+    <outline type="rss" text="Mobilsiden.dk" title="Mobilsiden.dk" xmlUrl="https://www.mobilsiden.dk/feed/"/>
+    <outline type="rss" text="Uniavisen" title="Uniavisen" xmlUrl="https://uniavisen.dk/feed/"/>
+  </outline>
+  <outline text="Tech internationalt" title="Tech internationalt">
+    <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="https://arstechnica.com/feed/"/>
+    <outline type="rss" text="The Verge" title="The Verge" xmlUrl="https://www.theverge.com/rss/index.xml"/>
+    <outline type="rss" text="The Register" title="The Register" xmlUrl="https://www.theregister.com/headlines.atom"/>
+    <outline type="rss" text="BleepingComputer" title="BleepingComputer" xmlUrl="https://www.bleepingcomputer.com/feed/"/>
+    <outline type="rss" text="Hackaday" title="Hackaday" xmlUrl="https://hackaday.com/feed/"/>
+    <outline type="rss" text="Hacker News 100+" title="Hacker News 100+" xmlUrl="https://hnrss.org/frontpage?points=100"/>
+    <outline type="rss" text="TechPowerUp" title="TechPowerUp" xmlUrl="https://www.techpowerup.com/rss/news"/>
+    <outline type="rss" text="9to5Google" title="9to5Google" xmlUrl="https://9to5google.com/feed/"/>
+    <outline type="rss" text="Android Authority" title="Android Authority" xmlUrl="https://www.androidauthority.com/feed/"/>
+    <outline type="rss" text="Android Police" title="Android Police" xmlUrl="https://www.androidpolice.com/feed/"/>
+    <outline type="rss" text="XDA Developers" title="XDA Developers" xmlUrl="https://www.xda-developers.com/feed/"/>
+  </outline>
+  <outline text="Smarthome" title="Smarthome">
+    <outline type="rss" text="Homey Community" title="Homey Community" xmlUrl="https://community.homey.app/latest.rss"/>
+    <outline type="rss" text="Hueblog" title="Hueblog" xmlUrl="https://hueblog.com/feed/"/>
+    <outline type="rss" text="Home Assistant" title="Home Assistant" xmlUrl="https://www.home-assistant.io/atom.xml"/>
+  </outline>
+</body>
+</opml>
