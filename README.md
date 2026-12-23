@@ -6,29 +6,85 @@ Two files do the work: `docker-compose.yml` (FreshRSS bound to localhost) and `C
 
 ## Deploy
 
-Prerequisite: Docker and Docker Compose on the host.
+Prerequisites: Docker Engine 28.0.0 or newer with Docker Compose, Caddy on the host, and a hostname pointing at the server. The Docker version matters: before 28.0.0, other machines on the same layer 2 network [can reach ports published to localhost](https://docs.docker.com/engine/network/port-publishing/), which bypasses Caddy.
+
+### 0. Put the access restriction in place
+
+Do this before `docker compose up`. Until the admin user exists, anyone who can reach FreshRSS can complete the installer and become admin.
+
+1. Add `Caddyfile.example` to `/etc/caddy/Caddyfile`. Replace the hostname, and replace `192.0.2.0/24` with your VPN range or your own public address. If your phone has neither a VPN nor a fixed address, use the password alternative in the same file.
+2. Validate and reload:
+
+   ```bash
+   caddy validate --config /etc/caddy/Caddyfile
+   sudo systemctl reload caddy
+   ```
+
+3. Check the restriction from a machine outside the allowed range, for example a phone on mobile data:
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://rss.example.com/i/
+   ```
+
+   It must print `403`, or `401` with the password alternative. From your own network it prints `502`, because FreshRSS is not running yet. Do not continue until the outside check is right.
+
+### 1. Start FreshRSS
 
 ```bash
 mkdir -p ~/freshrss && cd ~/freshrss
 # copy docker-compose.yml here
 docker compose up -d
-docker compose logs -f --tail=50
+docker compose logs --tail=50
 ```
 
-The container listens on `127.0.0.1:8082` only. Put a reverse proxy in front, for example Caddy (`Caddyfile.example`), so TLS and access control are handled there and not by FreshRSS itself.
+The container listens on `127.0.0.1:8082` only. TLS and access control are handled by Caddy and not by FreshRSS itself. Repeat the check from step 0: still `403` from outside, now `200` from your own network. With the password alternative, add `-u your-user` to get `200`.
 
-## Configure FreshRSS
+### 2. Configure FreshRSS
 
-1. Open the web UI, pick your language, create the admin user.
-2. `Administration > Authentication`: enable **Allow API access** and set a fixed API password. Client apps need the API password, not just the login.
-3. `Subscription management > Import / export`: import an OPML file.
-4. `Administration > System configuration`: keep `CRON_MIN` as in the compose file (twice an hour, server-side).
-5. Turn browser auto-refresh off. With it on, feeds are only refreshed while a tab is open, which defeats the point of a shared backend.
-6. Optional: the **Article Full Text** extension (`Niehztog/freshrss-af-readability`) pulls full article text for the real publisher feeds.
+1. Open `https://rss.example.com` right away, pick your language and create the admin user.
+2. `Administration > Authentication`: enable **Allow API access**.
+3. `Account > Profile`: set an **API password**. The field only appears once API access is enabled. Client apps need this password, not the login password.
+4. `Subscription management > Import / export`: import an OPML file.
+5. `Configuration > Archiving`: set **Do not automatically refresh more often than** to 20 minutes. The default is 1 hour, which makes FreshRSS skip every other run of the twice-hourly cron job. The schedule itself is `CRON_MIN` in the compose file.
+6. Optional: the **Article Full Text** extension ([`Niehztog/freshrss-af-readability`](https://github.com/Niehztog/freshrss-af-readability)) pulls full article text for the real publisher feeds. The folder must be named `af_readability`:
+
+   ```bash
+   cd ~/freshrss
+   sudo git clone https://github.com/Niehztog/freshrss-af-readability extensions/af_readability
+   ```
+
+   Then enable it under `Configuration > Extensions`, open its settings and tick the feeds it should handle. It only processes new articles.
+
+## Back up and upgrade
+
+`docker compose up -d` never fetches a newer image on its own, so the server stays on the version it first pulled until you run `docker compose pull`. FreshRSS does not backport security fixes, so do this regularly. The tag `1` follows every 1.x release and leaves a move to 2.x as a deliberate edit.
+
+Users, read state, stars and the SQLite databases are all in `data/`. Stop the container first so the databases are not written to during the copy:
+
+```bash
+cd ~/freshrss
+docker compose exec freshrss grep "FRESHRSS_VERSION =" constants.php   # note the version
+docker compose stop
+sudo tar -czf ~/freshrss-backup-$(date +%F).tgz data extensions
+docker compose pull
+docker compose up -d
+```
+
+Keep a copy of the archive somewhere other than the server.
+
+To go back, set `image:` in `docker-compose.yml` to the version you noted, for example `freshrss/freshrss:1.31.0`, and restore the archive:
+
+```bash
+cd ~/freshrss
+docker compose down
+sudo mv data data.broken && sudo mv extensions extensions.broken
+sudo tar -xzf ~/freshrss-backup-YYYY-MM-DD.tgz
+docker compose up -d
+```
 
 ## Capy Reader against FreshRSS
 
-In Capy Reader: `Settings > Accounts > Add account > FreshRSS`, then the base URL (`https://rss.example.com`), username and the API password. Local feeds in the app can stay next to the FreshRSS account so you can migrate gradually.
+In Capy Reader: `Settings > Accounts > Add account > FreshRSS`, then the server URL, username and the API password. The FreshRSS API answers on `https://rss.example.com/api/greader.php`, not on the bare hostname. The phone must be let through by the restriction from step 0. Local feeds in the app can stay next to the FreshRSS account so you can migrate gradually.
 
 ## Google News feeds: what works and what does not
 

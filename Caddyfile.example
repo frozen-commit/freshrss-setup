@@ -1,4 +1,23 @@
-# FreshRSS behind Caddy. Replace the hostname with your own.
+# FreshRSS behind Caddy. Replace the hostname and the address range with your own.
 rss.example.com {
-    reverse_proxy 127.0.0.1:8082
+	# Access restriction. Have this in place before FreshRSS is started: until the
+	# admin user exists, anyone who gets past Caddy can complete the installer.
+	# 192.0.2.0/24 is a documentation range, so nobody gets in until you replace it.
+	# Use your VPN range or your own public address, several separated by spaces,
+	# and include your IPv6 range if you have one.
+	@denied not remote_ip 192.0.2.0/24
+	respond @denied 403
+
+	# Alternative when your phone has no fixed address or VPN: remove the two lines
+	# above and use a password instead. /api/* must be exempt, because API clients
+	# use the Authorization header themselves and get 401 otherwise. The API is then
+	# protected by the FreshRSS API password alone.
+	# Create the hash with: caddy hash-password
+	#
+	# @web not path /api/*
+	# basic_auth @web {
+	# 	your-user your-password-hash
+	# }
+
+	reverse_proxy 127.0.0.1:8082
 }
