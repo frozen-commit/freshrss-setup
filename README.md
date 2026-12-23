@@ -77,14 +77,15 @@ To go back, set `image:` in `docker-compose.yml` to the version you noted, for e
 ```bash
 cd ~/freshrss
 docker compose down
-sudo mv data data.broken && sudo mv extensions extensions.broken
+sudo mv data data.broken
+sudo mv extensions extensions.broken   # if it exists
 sudo tar -xzf ~/freshrss-backup-YYYY-MM-DD.tgz
 docker compose up -d
 ```
 
 ## Capy Reader against FreshRSS
 
-In Capy Reader: `Settings > Accounts > Add account > FreshRSS`, then the server URL, username and the API password. The FreshRSS API answers on `https://rss.example.com/api/greader.php`, not on the bare hostname. The phone must be let through by the restriction from step 0. Local feeds in the app can stay next to the FreshRSS account so you can migrate gradually.
+In Capy Reader: `Settings > Accounts > Add account > FreshRSS`, then the server URL, username and the API password. The FreshRSS API answers on `https://rss.example.com/api/greader.php`, not on the bare hostname. The phone must be let through by the restriction from step 0. On mobile data without a VPN that requires the password alternative in `Caddyfile.example`, because only that one exempts `/api/*`; the address restriction answers `403`. Local feeds in the app can stay next to the FreshRSS account so you can migrate gradually.
 
 ## Google News feeds: what works and what does not
 
