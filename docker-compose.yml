@@ -1,13 +1,13 @@
 services:
   freshrss:
-    image: freshrss/freshrss:latest
+    image: freshrss/freshrss:1      # latest 1.x release; only changes on `docker compose pull`, see README
     container_name: freshrss
     restart: unless-stopped
     ports:
       - "127.0.0.1:8082:80"        # localhost only, put Caddy/nginx in front
     environment:
       TZ: Europe/Copenhagen
-      CRON_MIN: "13,43"            # poll feeds at :13 and :43 every hour
+      CRON_MIN: "13,43"            # run at :13 and :43; also lower the refresh limit, see README
     volumes:
       - ./data:/var/www/FreshRSS/data
       - ./extensions:/var/www/FreshRSS/extensions
